@@ -9,6 +9,7 @@ export async function POST(request: Request) {
   const body = (await request.json()) as {
     question?: string;
     documentId?: string;
+    documents?: PdfDocument[];
     history?: ChatMessage[];
   };
 
@@ -18,7 +19,11 @@ export async function POST(request: Request) {
   }
 
   let documents: PdfDocument[];
-  if (body.documentId) {
+  if (body.documents?.length) {
+    documents = body.documentId
+      ? body.documents.filter((document) => document.id === body.documentId)
+      : body.documents;
+  } else if (body.documentId) {
     const document = await getDocument(body.documentId);
     documents = document ? [document] : [];
   } else {

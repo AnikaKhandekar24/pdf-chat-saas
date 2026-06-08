@@ -11,6 +11,7 @@ type PublicDocument = {
   pages: number;
   uploadedAt: string;
   summary: string;
+  text: string;
 };
 
 type UiMessage = ChatMessage & {
@@ -44,6 +45,12 @@ export default function Home() {
 
   useEffect(() => {
     async function loadDocuments() {
+      const saved = window.localStorage.getItem("documind.documents");
+      if (saved) {
+        setDocuments(JSON.parse(saved) as PublicDocument[]);
+        return;
+      }
+
       const response = await fetch("/api/documents");
       const data = (await response.json()) as { documents: PublicDocument[] };
       setDocuments(data.documents);
@@ -51,6 +58,10 @@ export default function Home() {
 
     loadDocuments();
   }, []);
+
+  useEffect(() => {
+    window.localStorage.setItem("documind.documents", JSON.stringify(documents));
+  }, [documents]);
 
   const selectedDocument = useMemo(
     () => documents.find((document) => document.id === selectedDocumentId),
@@ -119,6 +130,7 @@ export default function Home() {
         body: JSON.stringify({
           question: trimmed,
           documentId: selectedDocumentId === "all" ? undefined : selectedDocumentId,
+          documents,
           history: nextMessages
             .filter((message) => message.role === "user" || message.role === "assistant")
             .slice(-8),

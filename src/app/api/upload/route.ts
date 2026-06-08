@@ -3,7 +3,7 @@ import { pathToFileURL } from "node:url";
 import { randomUUID } from "node:crypto";
 import { NextResponse } from "next/server";
 import { PDFParse } from "pdf-parse";
-import { saveDocument, publicDocument } from "@/lib/store";
+import { saveDocument } from "@/lib/store";
 import { summarizeText } from "@/lib/rag";
 
 export const runtime = "nodejs";
@@ -70,5 +70,5 @@ export async function POST(request: Request) {
 
   await saveDocument(document);
 
-  return NextResponse.json({ document: publicDocument(document) });
+  return NextResponse.json({ document });
 }

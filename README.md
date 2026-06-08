@@ -5,7 +5,8 @@ Upload PDFs, extract their text, and chat with the uploaded knowledge base throu
 ## Features
 
 - PDF upload with server-side text extraction
-- Local document store in `.pdf-chat-data/documents.json`
+- Browser localStorage document cache for live serverless deployments
+- Local development document backup in `.pdf-chat-data/documents.json`
 - Chat across all PDFs or one selected PDF
 - Retrieval-based answers with citations
 - Optional OpenAI answers when `OPENAI_API_KEY` is configured
