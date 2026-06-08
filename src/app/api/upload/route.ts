@@ -68,7 +68,12 @@ export async function POST(request: Request) {
     summary: summarizeText(text),
   };
 
-  await saveDocument(document);
+  try {
+    await saveDocument(document);
+  } catch {
+    // Serverless hosts may not allow writing beside the app bundle.
+    // The browser still receives and stores the extracted document text.
+  }
 
   return NextResponse.json({ document });
 }
