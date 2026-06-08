@@ -1,7 +1,6 @@
-import path from "node:path";
-import { pathToFileURL } from "node:url";
 import { randomUUID } from "node:crypto";
 import { NextResponse } from "next/server";
+import { CanvasFactory, getPath } from "pdf-parse/worker";
 import { PDFParse } from "pdf-parse";
 import { saveDocument } from "@/lib/store";
 import { summarizeText } from "@/lib/rag";
@@ -25,12 +24,8 @@ export async function POST(request: Request) {
   }
 
   const buffer = Buffer.from(await file.arrayBuffer());
-  PDFParse.setWorker(
-    pathToFileURL(
-      path.join(process.cwd(), "node_modules/pdf-parse/dist/pdf-parse/web/pdf.worker.mjs"),
-    ).toString(),
-  );
-  const parser = new PDFParse({ data: buffer });
+  PDFParse.setWorker(getPath());
+  const parser = new PDFParse({ data: buffer, CanvasFactory });
   let result: Awaited<ReturnType<PDFParse["getText"]>>;
 
   try {
